@@ -48,8 +48,16 @@ let records = new Map(),
   historyStack = [],
   persist = true;
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
-  records = new Map(saved);
+  const saved = JSON.parse(
+    localStorage.getItem(storageKey + "-v2") ??
+      localStorage.getItem(storageKey) ??
+      "[]",
+  );
+  records = new Map(
+    saved.filter(([, vote]) =>
+      cards.some((x) => x.locale === vote.locale && x.key === vote.key),
+    ),
+  );
   const last = localStorage.getItem(storageKey + "-locale");
   if (Object.hasOwnProperty.call(languages, last)) $("language").value = last;
 } catch {
@@ -73,7 +81,7 @@ const available = () => synth && window.SpeechSynthesisUtterance;
 function save() {
   if (persist)
     try {
-      localStorage.setItem(storageKey, JSON.stringify([...records]));
+      localStorage.setItem(storageKey + "-v2", JSON.stringify([...records]));
       localStorage.setItem(storageKey + "-locale", locale());
     } catch {
       persist = false;

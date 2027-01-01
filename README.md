@@ -2,7 +2,7 @@
 
 [Open the listening playground](https://cboard-org.github.io/multilingual-pronunciation/)
 
-Compare 170 illustrated labels across eight languages. Choose your language, check the picture and English meaning, then select **Play both**. The first reading uses the Cboard text. The second tries a different spelling or pronunciation cue. Select the reading that fits best, **Sound the same**, or **Neither works**. Use the arrows to skip, or **Browse** to find a word. You can undo your latest vote in the current session.
+Compare 118 illustrated labels across eight languages. Choose your language, check the picture and English meaning, then select **Play both**. The first reading uses the Cboard text. The second tries a different spelling or pronunciation cue. Select the reading that fits best, **Sound the same**, or **Neither works**. Use the arrows to skip, or **Browse** to find a word. You can undo your latest vote in the current session.
 
 Use the speaker menu to choose a voice and speed. Some browsers omit local voices from their list. Only confirm the device voice if the test actually speaks your language. If it does not, install a matching system voice or use another device. Online voices may send the text to their speech provider.
 
@@ -14,17 +14,17 @@ Choose the pronunciation a communicator would expect for the picture. A trial ca
 
 | Language                    | Locale | Cards | Listen for                                                |
 | --------------------------- | ------ | ----: | --------------------------------------------------------- |
-| European Portuguese         | pt-PT  |    16 | água, carne moída                                         |
-| Spanish                     | es-ES  |    36 | máscara de oxígeno, círculo                               |
+| European Portuguese         | pt-PT  |    15 | água, carne moída                                         |
+| Spanish                     | es-ES  |    26 | máscara de oxígeno, círculo                               |
 | Albanian                    | sq-AL  |    20 | një orë, kam nevojë                                       |
 | Albanian in North Macedonia | sq-MK  |     1 | kapelë noti                                               |
-| Italian                     | it-IT  |    17 | pèsca for the fruit, volàno for a shuttlecock             |
-| Ukrainian                   | uk-UA  |    25 | обі́д for lunch, духи́ for perfume                          |
-| Dutch                       | nl-NL  |     8 | één uur, shampooën                                        |
-| Japanese                    | ja-JP  |    27 | 辛い as からい for spicy food, 金星 as きんせい for Venus |
-| Turkish                     | tr-TR  |    20 | kâğıt, dükkân                                             |
+| Italian                     | it-IT  |     9 | pèsca for the fruit, volàno for a shuttlecock             |
+| Ukrainian                   | uk-UA  |     9 | стетоско́п, гіпопота́м                                      |
+| Dutch                       | nl-NL  |     6 | één uur, shampooën                                        |
+| Japanese                    | ja-JP  |    23 | 辛い as からい for spicy food, 金星 as きんせい for Venus |
+| Turkish                     | tr-TR  |     9 | Neptün, gevrek kâsesi                                     |
 
-Source labels come from [Cboard ebd8663](https://github.com/cboard-org/cboard/tree/ebd8663b08b3fb0678e01ef2c60599bd7f27f162/src/translations). We screened the available symbol keys, rendered candidate pairs and listened to selected recordings. These cards use the voice on your device. Results can differ from our tests with Apple voices on macOS and Google voices on an Android emulator. We tested both Albanian catalogs on Android using the same Albanian voice. The second catalog has just one review card. Other languages in this set had both Apple and Android coverage.
+Source labels come from [Cboard ebd8663](https://github.com/cboard-org/cboard/tree/ebd8663b08b3fb0678e01ef2c60599bd7f27f162/src/translations). We compared 149 of the original 170 cards using an iOS simulator and Google speech on an Android emulator. We removed 52 cards where we heard no pronunciation change on either tested voice. We kept all 21 Albanian cards because only Android had a matching voice. Both Albanian catalogs used the same voice. Your device may pronounce these words differently.
 
 ## Credits
 
