@@ -32,6 +32,11 @@ const languages = {
   "nl-NL": "Nederlands",
   "ja-JP": "日本語",
   "tr-TR": "Türkçe",
+  "el-GR": "Ελληνικά",
+  "fr-FR": "Français",
+  "ro-RO": "Română",
+  "nb-NO": "Norsk bokmål",
+  "hi-IN": "हिन्दी",
 };
 for (const [code, name] of Object.entries(languages))
   $("language").add(new Option(name + " · " + code, code));
@@ -63,6 +68,9 @@ try {
 } catch {
   persist = false;
 }
+const requested = new URLSearchParams(location.search).get("lang");
+if (Object.prototype.hasOwnProperty.call(languages, requested))
+  $("language").value = requested;
 const locale = () => $("language").value;
 const preferred = () => (locale() === "sq-MK" ? "sq-AL" : locale());
 const rate = () => Number($("speed").value);
@@ -99,9 +107,12 @@ function loadVoices() {
   voices = available()
     ? synth
         .getVoices()
-        .filter(
-          (v) => v.lang.toLowerCase().split(/[-_]/)[0] === tag.split("-")[0],
-        )
+        .filter((v) => {
+          const code = v.lang.toLowerCase().split(/[-_]/)[0];
+          return (
+            code === tag.split("-")[0] || (tag === "nb-no" && code === "no")
+          );
+        })
         .sort((a, b) => rank(a) - rank(b))
     : [];
   if (!voices.length && confirmed.has(locale()))
@@ -186,6 +197,8 @@ function render() {
     { spelling: "Spelling", spoken: "Spoken form", review: "Check meaning" }[
       x.kind
     ];
+  if (x.contrast)
+    $("position").textContent += " · Difference heard on " + x.contrast;
   for (const q of ["a", "b"]) {
     const txt = $(q).querySelector("strong");
     txt.textContent = x[q];
